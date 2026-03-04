@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviator Signals • VIP Access</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+    body{
+      min-height:100vh;
+      background:#01060f;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow-x:hidden;
+      padding:18px;
+    }/* Radar Background (non-blocking) */
+.radar,.radar2,.radar3{
+  position:fixed;
+  border-radius:50%;
+  border:1px solid rgba(0,255,200,.08);
+  animation:spin 18s linear infinite;
+  pointer-events:none; /* IMPORTANT FIX */
+  z-index:0;
+}
+.radar{width:900px;height:900px}
+.radar2{width:600px;height:600px;animation-duration:12s}
+.radar3{width:300px;height:300px;animation-duration:6s}
+
+.radar::before,.radar2::before,.radar3::before{
+  content:"";
+  position:absolute;
+  width:50%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#00ffc3);
+  top:50%;
+  left:50%;
+  transform-origin:left center;
+  animation:sweep 3s linear infinite;
+}
+
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes sweep{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.card{
+  position:relative;
+  z-index:2; /* IMPORTANT FIX */
+  max-width:920px;
+  width:100%;
+  background:linear-gradient(145deg,#06172e,#01060f);
+  border-radius:24px;
+  padding:40px 26px;
+  text-align:center;
+  border:1px solid rgba(0,255,200,.2);
+  box-shadow:0 0 60px rgba(0,0,0,.9);
+  backdrop-filter:blur(10px);
+}
+
+.vip{
+  display:inline-block;
+  background:linear-gradient(90deg,#00ffc3,#4cc9ff);
+  color:#00111f;
+  padding:7px 18px;
+  border-radius:50px;
+  font-size:.8rem;
+  font-weight:700;
+  margin-bottom:14px;
+  letter-spacing:1px;
+}
+
+h1{font-size:2.2rem;color:#00ffc3;margin-bottom:10px}
+p{opacity:.9;margin-bottom:22px;line-height:1.6}
+
+.members{
+  margin-bottom:22px;
+  font-size:1.05rem;
+  color:#7fffe1;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px;
+  margin-bottom:26px;
+}
+
+.stat{
+  background:#031020;
+  padding:18px;
+  border-radius:14px;
+  border:1px solid rgba(0,255,200,.15);
+  transition:.3s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:0 0 20px rgba(0,255,200,.3)}
+
+.stat h2{color:#00ffc3;font-size:1.6rem}
+.stat span{font-size:.85rem;opacity:.8}
+
+.cta{
+  display:block;
+  text-decoration:none;
+  background:linear-gradient(90deg,#00ffc3,#4cc9ff);
+  color:#00111f;
+  padding:15px;
+  font-weight:800;
+  border-radius:14px;
+  transition:.25s;
+  box-shadow:0 0 25px rgba(0,255,200,.5);
+  margin-top:10px;
+}
+
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 35px rgba(0,255,200,.9)}
+
+.linkbox{
+  margin-top:14px;
+  font-size:.75rem;
+  word-break:break-all;
+  opacity:.7;
+}
+
+.footer{margin-top:18px;font-size:.8rem;opacity:.6}
+
+  </style>
+</head>
+<body><div class="radar"></div>
+<div class="radar2"></div>
+<div class="radar3"></div><div class="card">
+  <div class="vip">🔐 VERIFIED VIP SIGNAL ACCESS</div>
+  <h1>🚀 Elite Aviator Predictions</h1>
+  <p>Join our private Aviator intelligence WhatsApp group receiving real-time crash timing signals and disciplined entry strategies.</p>  <div class="members">🔥 Members Online Now: <strong id="memberCount">914</strong></div>  <div class="stats">
+    <div class="stat"><h2 id="acc">0%</h2><span>Signal Accuracy</span></div>
+    <div class="stat"><h2 id="cash">0x</h2><span>Average Cashout</span></div>
+    <div class="stat"><h2>24/7</h2><span>Live Signals</span></div>
+    <div class="stat"><h2>VIP</h2><span>Private Access</span></div>
+  </div>  <!-- MAIN JOIN BUTTON (FIXED) --><a class="cta" id="joinBtn" href="https://chat.whatsapp.com/IHD62szA12WKDD8KHB6sLn?mode=hqctcla" target="_blank" rel="noopener">JOIN WHATSAPP VIP GROUP</a>
+
+  <!-- Visible backup link -->  <div class="linkbox">If button fails, open manually:<br>
+  https://chat.whatsapp.com/IHD62szA12WKDD8KHB6sLn?mode=hqctcla</div>  <div class="footer">© 2026 Aviator Signals Community</div>
+</div><script>
+// Fake Live Member Counter
+let count = 914;
+setInterval(()=>{
+  const change = Math.floor(Math.random()*5)-1;
+  count += change;
+  if(count<880) count=880;
+  document.getElementById('memberCount').innerText = count;
+},3000);
+
+// Animated statistics
+let acc=0;
+let cash=0;
+const accTarget=92;
+const cashTarget=3.5;
+const statAnim=setInterval(()=>{
+  if(acc<accTarget){acc++;document.getElementById('acc').innerText=acc+'%'}
+  if(cash<cashTarget){cash+=0.1;document.getElementById('cash').innerText=cash.toFixed(1)+'x'}
+  if(acc>=accTarget && cash>=cashTarget) clearInterval(statAnim);
+},40);
+</script></body>
+</html>
